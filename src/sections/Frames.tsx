@@ -8,6 +8,7 @@ import { TuniLights } from '../components/TuniLights';
 import { glide } from '../lib/glide';
 import { toBnDigits } from '../lib/bn';
 import { useLang } from '../lib/lang';
+import { hasArt } from '../lib/phoneArt';
 import './Frames.css';
 
 /** Part of the scroll that walks along the wall; the rest lets the first and last frame sit. */
@@ -80,7 +81,10 @@ function Frame({
 export function Frames() {
   const { lang } = useLang();
   const t = invite[lang].frames;
-  const n = t.items.length;
+  // a picture that is not made yet is left off the wall rather than shown as an empty frame
+  const made = t.items.filter((item) => hasArt(item.image));
+  const items = made.length > 1 ? made : t.items;
+  const n = items.length;
   const ref = useRef<HTMLElement>(null);
   const track = useRef<HTMLOListElement>(null);
   const desktop = useIsDesktop();
@@ -172,7 +176,7 @@ export function Frames() {
         </div>
 
         <motion.ol className="fr-track" ref={track} style={{ x }}>
-          {t.items.map((item, i) => (
+          {items.map((item, i) => (
             <Frame key={item.image} item={item} i={i} pos={pos} step={step} onPick={goTo} mark={num(i + 1)} />
           ))}
         </motion.ol>

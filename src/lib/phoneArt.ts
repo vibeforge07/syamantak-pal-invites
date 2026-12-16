@@ -2,6 +2,11 @@ import names from './phone-art.json';
 
 const PHONE = new Set<string>(names);
 
+/** Whether a picture has been made: every picture `npm run img:phone` knows about. */
+export function hasArt(name: string): boolean {
+  return PHONE.has(name);
+}
+
 /** Path of a picture, the phone-sized copy when there is one. */
 export function artUrl(name: string, phone: boolean): string {
   return phone && PHONE.has(name) ? `/img/m/${name}.webp` : `/img/${name}.webp`;
