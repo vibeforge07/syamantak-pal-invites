@@ -95,6 +95,8 @@ export interface LocalizedInvite {
       time: string;
       venueLabel: string;
       venue: string;
+      /** Google Maps link, shown as a map button on the event */
+      mapUrl?: string;
       /** shown as a tap-to-call line when the card gives a number */
       phone?: { label: string; text: string; tel: string };
     }[];
@@ -124,7 +126,6 @@ export interface LocalizedInvite {
 }
 
 export const invite = {
-  receptionMapUrl: 'https://www.google.com/maps/search/?api=1&query=Regal%20Guest%20House%2C%20Mecheda%2C%20Purba%20Medinipur',
   countdownTarget: '2027-01-29T18:24:00+05:30',
   meta: {
     bn: {
@@ -142,7 +143,7 @@ export const invite = {
       summary: 'Wedding — Syamantak & Rimpa (স্যমন্তক ও রিম্পার শুভ বিবাহ)',
       description: 'Wedding of Syamantak & Rimpa. Lagna 6:24 PM to 8:34 PM.',
       location: "Bride's residence\\, Chitra\\, Ramtarak Hat\\, Kolaghat\\, Purba Medinipur",
-      url: '',
+      url: 'https://maps.app.goo.gl/piNMr6UDsQVwbery8',
       start: '2027-01-29T12:54:00Z',
       end: '2027-01-29T15:04:00Z',
     },
@@ -152,7 +153,7 @@ export const invite = {
       summary: 'Wedding Reception — Syamantak & Rimpa (বধূবরণ ও প্রীতিভোজ)',
       description: 'Reception of Syamantak & Rimpa\\, Saturday evening.',
       location: 'Regal Guest House\\, Mecheda\\, Purba Medinipur',
-      url: 'https://www.google.com/maps/search/?api=1&query=Regal%20Guest%20House%2C%20Mecheda%2C%20Purba%20Medinipur',
+      url: 'https://maps.app.goo.gl/RQQwmsX3CoPAHqnL8',
       start: '2027-01-30',
       end: '2027-01-31',
     },
@@ -300,6 +301,7 @@ export const invite = {
           time: 'লগ্ন: সন্ধ্যা ৬টা ২৪ মিঃ গতে ৮টা ৩৪ মিঃ মধ্যে',
           venueLabel: 'কন্যার বাসভবন',
           venue: 'চিত্রা, রামতারক হাট, পূর্ব মেদিনীপুর',
+          mapUrl: 'https://maps.app.goo.gl/piNMr6UDsQVwbery8',
           phone: { label: 'যোগাযোগ', text: '৯৪৭৫১১৪৬১১', tel: '+919475114611' },
         },
         {
@@ -308,9 +310,10 @@ export const invite = {
           time: 'সন্ধ্যায়',
           venueLabel: 'স্থান',
           venue: '‘রিগ্যাল গেষ্ট হাউস’, মেছেদা, পূর্ব মেদিনীপুর',
+          mapUrl: 'https://maps.app.goo.gl/RQQwmsX3CoPAHqnL8',
         },
       ],
-      mapButton: 'রিগ্যাল গেষ্ট হাউসের ম্যাপ',
+      mapButton: 'ম্যাপে দেখুন',
       countdownLabels: {
         days: 'দিন',
         hours: 'ঘণ্টা',
@@ -477,6 +480,7 @@ export const invite = {
           time: 'Lagna: 6:24 PM to 8:34 PM',
           venueLabel: "Bride's residence",
           venue: 'Chitra, Ramtarak Hat, Purba Medinipur',
+          mapUrl: 'https://maps.app.goo.gl/piNMr6UDsQVwbery8',
           phone: { label: 'Contact', text: '94751 14611', tel: '+919475114611' },
         },
         {
@@ -485,9 +489,10 @@ export const invite = {
           time: 'In the evening',
           venueLabel: 'Venue',
           venue: '‘Regal Guest House’, Mecheda, Purba Medinipur',
+          mapUrl: 'https://maps.app.goo.gl/RQQwmsX3CoPAHqnL8',
         },
       ],
-      mapButton: 'Regal Guest House on Maps',
+      mapButton: 'View on map',
       countdownLabels: {
         days: 'Days',
         hours: 'Hours',

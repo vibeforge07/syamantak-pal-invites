@@ -212,6 +212,13 @@
   height: 20px;
 }
 
+/* each event carries its own map button under the venue */
+.sc-item .sc-map {
+  margin-top: 16px;
+  padding: 9px 22px;
+  font-size: 16px;
+}
+
 .sc-prop {
   position: absolute;
   bottom: -8px;
