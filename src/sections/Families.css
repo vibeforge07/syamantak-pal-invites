@@ -626,19 +626,6 @@
   }
 }
 
-/* the address wraps, so its label goes above it, clear of the tray */
-@media (min-width: 1024px) {
-  .fm-names .fm-row:last-child {
-    flex-direction: column;
-    gap: 0;
-  }
-  .fm-names-groom .fm-row:last-child {
-    align-items: flex-end;
-  }
-  .fm-names-bride .fm-row:last-child {
-    align-items: flex-start;
-  }
-}
 @media (min-width: 1024px) and (max-height: 820px) {
   .fm-prop {
     width: min(9vw, 15svh);
