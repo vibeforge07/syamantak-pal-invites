@@ -60,8 +60,8 @@ export function App() {
           <main>
             {/* remounted on the pick so its drop-in animation plays in front of the guest */}
             <Opening key={started ? 'go' : 'wait'} />
-            <Groom />
             <Bride />
+            <Groom />
             <Story />
             <Frames />
             <Families />

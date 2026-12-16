@@ -72,7 +72,7 @@ export function Opening() {
   };
 
   const goNext = () => {
-    const next = document.getElementById('groom');
+    const next = document.getElementById('bride');
     if (!next) return;
     glide(lenis, next, 1.6);
   };

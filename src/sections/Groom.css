@@ -205,6 +205,13 @@
   color: #F2D58F;
 }
 
+/* phone: the line sits clear of the auto-scroll button in the bottom corner */
+@media (max-width: 1023px) {
+  .gr-text {
+    padding-bottom: max(4svh, 70px);
+  }
+}
+
 .gr-topor {
   position: absolute;
   translate: -50% -108%;
