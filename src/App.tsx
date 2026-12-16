@@ -5,6 +5,7 @@ import { Opening } from './sections/Opening';
 import { Groom } from './sections/Groom';
 import { Bride } from './sections/Bride';
 import { Story } from './sections/Story';
+import { Frames } from './sections/Frames';
 import { Families } from './sections/Families';
 import { Events } from './sections/Events';
 import { Letter } from './sections/Letter';
@@ -62,6 +63,7 @@ export function App() {
             <Groom />
             <Bride />
             <Story />
+            <Frames />
             <Families />
             <Events />
             <Letter />

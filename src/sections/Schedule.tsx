@@ -109,6 +109,11 @@ export function Schedule() {
                     <span>{e.venueLabel}</span>
                     {e.venue}
                   </p>
+                  {'phone' in e && e.phone && (
+                    <p className="sc-phone">
+                      {e.phone.label}: <a href={`tel:${e.phone.tel}`}>{e.phone.text}</a>
+                    </p>
+                  )}
                 </motion.div>
               </AnimatePresence>
             </Reveal>

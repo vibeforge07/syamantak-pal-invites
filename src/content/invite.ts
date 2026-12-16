@@ -13,8 +13,6 @@ export interface LocalizedInvite {
     brideShort: string;
   };
   opening: {
-    deityBlessing: string;
-    deityAlt: string;
     blessing: string;
     titleTop: string;
     titleBottom: string;
@@ -27,7 +25,6 @@ export interface LocalizedInvite {
   groom: {
     kicker: string;
     title: string;
-    nick: string;
     line: string;
     cue: string;
     hatLabel: string;
@@ -35,7 +32,6 @@ export interface LocalizedInvite {
   bride: {
     kicker: string;
     title: string;
-    nick: string;
     line: string;
     lineDoor: string;
     knockPrompt: string;
@@ -48,6 +44,16 @@ export interface LocalizedInvite {
     beats: {
       label: string;
       text: string;
+    }[];
+  };
+  frames: {
+    title: string;
+    line: string;
+    items: {
+      /** public/img/<image>.webp */
+      image: string;
+      title: string;
+      line: string;
     }[];
   };
   families: {
@@ -80,8 +86,6 @@ export interface LocalizedInvite {
     paragraphs: string[];
     closing: string;
     signers: string[];
-    requestLabel: string;
-    requestFrom: string;
   };
   schedule: {
     title: string;
@@ -91,6 +95,8 @@ export interface LocalizedInvite {
       time: string;
       venueLabel: string;
       venue: string;
+      /** shown as a tap-to-call line when the card gives a number */
+      phone?: { label: string; text: string; tel: string };
     }[];
     mapButton: string;
     countdownLabels: {
@@ -118,61 +124,66 @@ export interface LocalizedInvite {
 }
 
 export const invite = {
-  receptionMapUrl: 'https://maps.app.goo.gl/VgiNjNeqxqRPQDCg8?g_st=iwb',
-  countdownTarget: '2027-01-28T19:00:00+05:30',
+  receptionMapUrl: 'https://www.google.com/maps/search/?api=1&query=Regal%20Guest%20House%2C%20Mecheda%2C%20Purba%20Medinipur',
+  countdownTarget: '2027-01-29T18:24:00+05:30',
   meta: {
     bn: {
-      title: 'শুভ বউভাত | আদিত্য ও বিমূর্ত্তা',
-      description: 'শুভ বউভাত ও প্রীতিভোজ — আদিত্য পাল ও বিমূর্ত্তা মজুমদার। বৃহস্পতিবার, ১৩ই মাঘ ১৪৩৩ (২৮শে জানুয়ারি ২০২৭)।',
+      title: 'শুভ বিবাহ | স্যমন্তক ও রিম্পা',
+      description: 'শুভ বিবাহ — স্যমন্তক ও রিম্পা। শুক্রবার, ১৪ই মাঘ ১৪৩৩ (২৯শে জানুয়ারি ২০২৭)। বধূবরণ ও প্রীতিভোজ শনিবার, ১৫ই মাঘ, রিগ্যাল গেষ্ট হাউস, মেছেদা।',
     },
     en: {
-      title: 'Wedding Reception | Aditya & Bimurta',
-      description: 'Wedding Reception of Aditya Pal & Bimurta Majumder — Thursday, 28 January 2027 at Alo Tourism, KMDA Park, Chandannagar.',
+      title: 'Wedding Invitation | Syamantak & Rimpa',
+      description: 'Wedding of Syamantak & Rimpa — Friday, 29 January 2027. Reception on Saturday, 30 January 2027 at Regal Guest House, Mecheda.',
     },
   },
   ics: [
     {
-      uid: 'reception-20270128-aditya-bimurta@gaatchhora',
-      summary: 'Wedding Reception — Aditya & Bimurta (আদিত্য ও বিমূর্ত্তার বউভাত)',
-      description:
-        'Wedding Reception of Aditya Pal & Bimurta Majumder. Directions: https://maps.app.goo.gl/VgiNjNeqxqRPQDCg8?g_st=iwb',
-      location: 'Alo Tourism - KMDA Park, Chandannagar',
-      url: 'https://maps.app.goo.gl/VgiNjNeqxqRPQDCg8?g_st=iwb',
-      start: '2027-01-28T13:30:00Z',
-      end: '2027-01-28T17:30:00Z',
+      uid: 'wedding-20270129-syamantak-rimpa@gaatchhora',
+      summary: 'Wedding — Syamantak & Rimpa (স্যমন্তক ও রিম্পার শুভ বিবাহ)',
+      description: 'Wedding of Syamantak & Rimpa. Lagna 6:24 PM to 8:34 PM.',
+      location: "Bride's residence\\, Chitra\\, Ramtarak Hat\\, Kolaghat\\, Purba Medinipur",
+      url: '',
+      start: '2027-01-29T12:54:00Z',
+      end: '2027-01-29T15:04:00Z',
+    },
+    {
+      // the card says only "evening", so this one is an all-day entry
+      uid: 'reception-20270130-syamantak-rimpa@gaatchhora',
+      summary: 'Wedding Reception — Syamantak & Rimpa (বধূবরণ ও প্রীতিভোজ)',
+      description: 'Reception of Syamantak & Rimpa\\, Saturday evening.',
+      location: 'Regal Guest House\\, Mecheda\\, Purba Medinipur',
+      url: 'https://www.google.com/maps/search/?api=1&query=Regal%20Guest%20House%2C%20Mecheda%2C%20Purba%20Medinipur',
+      start: '2027-01-30',
+      end: '2027-01-31',
     },
   ],
   bn: {
     couple: {
-      groom: 'আদিত্য পাল',
-      groomShort: 'আদিত্য',
-      bride: 'বিমূর্ত্তা মজুমদার',
-      brideShort: 'বিমূর্ত্তা',
+      groom: 'স্যমন্তক ভূঞ্যা',
+      groomShort: 'স্যমন্তক',
+      bride: 'রিম্পা সামন্ত',
+      brideShort: 'রিম্পা',
     },
     opening: {
-      deityBlessing: 'মা শান্তিশ্বরীর আশীর্বাদে',
-      deityAlt: 'মা শান্তিশ্বরী',
       blessing: '॥ শ্রী শ্রী প্রজাপতয়ে নমঃ ॥',
       titleTop: 'শুভ',
-      titleBottom: 'বউভাত',
-      names: 'আদিত্য ও বিমূর্ত্তা',
-      date: 'বৃহস্পতিবার, ১৩ই মাঘ ১৪৩৩',
+      titleBottom: 'বিবাহ',
+      names: 'স্যমন্তক ও রিম্পা',
+      date: 'শুক্রবার, ১৪ই মাঘ ১৪৩৩',
       hint: 'নিচে নামুন',
       tapHint: 'ছুঁয়ে দেখুন',
       guestLine: '{name}, আপনার সাদর নিমন্ত্রণ রইল',
     },
     groom: {
       kicker: 'বর',
-      title: 'আমাদের আদিত্য',
-      nick: '(রনি)',
+      title: 'আমাদের স্যমন্তক',
       line: 'টোপরটা এখনও সোজা করে পরতে শেখেনি।',
       cue: 'পর্দা সরান',
       hatLabel: 'টোপর সোজা করুন',
     },
     bride: {
       kicker: 'কনে',
-      title: 'আমাদের বিমূর্ত্তা',
-      nick: '(গুরিয়া)',
+      title: 'আমাদের রিম্পা',
       line: 'লজ্জা পাচ্ছে, তাই জানলার আড়ালে।',
       lineDoor: 'লজ্জা পাচ্ছে, তবু হাসিটা লুকোতে পারছে না।',
       knockPrompt: 'কড়া নাড়ুন',
@@ -197,26 +208,49 @@ export const invite = {
         },
       ],
     },
+    frames: {
+      title: 'আমাদের গল্প',
+      line: 'সম্বন্ধ থেকে ভালোবাসা',
+      items: [
+        { image: 'golpo-01-pakadekha', title: 'পাকা দেখা', line: 'দুই বাড়ির সামনে প্রথম আলাপ।' },
+        { image: 'golpo-02-kothopokothon', title: 'কথোপকথন', line: 'ফোন রাখতে আর ইচ্ছে করে না।' },
+        { image: 'golpo-03-cinema', title: 'চলচ্চিত্র ও গল্প', line: 'সিনেমার চেয়েও ভালো লেগেছিল পাশে থাকাটা।' },
+        { image: 'golpo-04-ashirbad', title: 'আশীর্বাদ', line: 'আংটি বদলের দিন।' },
+        { image: 'golpo-05-pujo', title: 'পুজোর আনন্দ', line: 'এরপর কোন প্যান্ডেল? যেদিকে রাস্তা নিয়ে যায়।' },
+        { image: 'golpo-06-registry', title: 'আইনি বন্ধন', line: 'সই হয়ে গেল, এবার পাকাপাকি।' },
+        { image: 'golpo-07-kenakata', title: 'বিয়ের কেনাকাটা', line: 'বউভাতের শাড়িটা দুজনে মিলে বাছা।' },
+        { image: 'golpo-08-tajpur', title: 'প্রি-ওয়েডিং শ্যুট', line: 'তাজপুরের সমুদ্র, বিয়ের আগে একটু ছুটি।' },
+        { image: 'golpo-09-opekkha', title: 'অপেক্ষা', line: 'একসাথে থাকার দিন গুনতে গুনতে মাস কেটে যায়।' },
+        { image: 'golpo-10-dingona', title: 'দিন গোনা', line: '২৯শে জানুয়ারি, আর বেশি দেরি নেই।' },
+      ],
+    },
     families: {
       title: 'দুই বাড়ি',
-      line: 'যাঁদের আশীর্বাদে এই আনন্দ-সন্ধ্যা',
+      line: 'যাঁদের আশীর্বাদে এই শুভ পরিণয়',
       captions: {
         groom: 'বরপক্ষ',
         bride: 'কনেপক্ষ',
       },
       ghatLabel: 'মঙ্গলঘট',
       groom: [
-        { label: 'পাত্র', honor: 'কল্যাণীয়', value: 'আদিত্য পাল', nick: 'রনি' },
-        { label: 'পিতা', value: 'শ্রী তপন কুমার পাল' },
-        { label: 'মাতা', value: 'শ্রীমতী অনিতা পাল' },
-        { label: 'বোন', value: 'অর্পিতা পাল', nick: 'সুম্বুল' },
-        { label: 'নিবাস', value: 'সাউলি বটতলা, চন্দননগর, হুগলি - ৭১২১৩৬' },
+        { label: 'পাত্র', honor: 'কল্যাণীয়', value: 'স্যমন্তক' },
+        { label: 'পিতা', value: 'শ্রী শ্যামাপ্রসাদ ভূঞ্যা' },
+        { label: 'মাতা', value: 'শ্রীমতী শঙ্করী ভূঞ্যা' },
+        { label: 'বড় দাদা', value: 'শ্রী সব্যসাচী ভূঞ্যা' },
+        { label: 'বৌদি', value: 'শ্রীমতী অনুশ্রী নায়েক ভূঞ্যা' },
+        { label: 'মেজ দাদা', value: 'শ্রী সংশপ্তক ভূঞ্যা' },
+        { label: 'বৌদি', value: 'শ্রীমতী সিলিকা মণ্ডল ভূঞ্যা' },
+        { label: 'ভগিনী', value: 'শুচিস্মিতা, নিবেদিতা' },
+        { label: 'ভাইঝি', value: 'অস্মিতা, অসৃজা' },
+        { label: 'নিবাস', value: 'আকন্দি, বুড়ারী হাট, কোলাঘাট, পূর্ব মেদিনীপুর' },
       ],
       bride: [
-        { label: 'পাত্রী', honor: 'কল্যাণীয়া', value: 'বিমূর্ত্তা মজুমদার', nick: 'গুরিয়া' },
-        { label: 'পিতা', value: 'শ্রী বিশ্বজিৎ মজুমদার' },
-        { label: 'মাতা', value: 'শ্রীমতী মিতা মজুমদার' },
-        { label: 'নিবাস', value: 'মোরান রোড বাই লেন, চন্দননগর, হুগলি - ৭১২১৩৭' },
+        { label: 'পাত্রী', honor: 'কল্যাণীয়া', value: 'রিম্পা' },
+        { label: 'পিতা', value: 'শ্রী দিলীপ কুমার সামন্ত' },
+        { label: 'মাতা', value: 'শ্রীমতী সুলতা সামন্ত' },
+        { label: 'ভাই', value: 'শ্রী সুদীপ সামন্ত' },
+        { label: 'ঠাকুমা', value: 'শ্রীমত্যা বিষ্ণুপ্রিয়া সামন্ত' },
+        { label: 'নিবাস', value: 'চিত্রা, রামতারক হাট, কোলাঘাট, পূর্ব মেদিনীপুর' },
       ],
     },
     events: {
@@ -226,37 +260,30 @@ export const invite = {
         {
           id: 'aiburobhat',
           image: 'event-aiburobhat',
-          name: 'আইবুড়ো ভাত',
-          day: 'সোমবার, ১০ই মাঘ ১৪৩৩',
-          time: 'দুপুর ১টা',
-        },
-        {
-          id: 'mehendi',
-          image: 'event-mehendi',
-          name: 'মেহেন্দি',
-          day: 'সোমবার, ১০ই মাঘ ১৪৩৩',
-          time: 'সন্ধে ৬টা',
+          name: 'অব্যুঢ়ান্ন',
+          day: 'বৃহস্পতিবার, ১৩ই মাঘ ১৪৩৩',
+          time: '২৮শে জানুয়ারি ২০২৭',
         },
         {
           id: 'gayeholud',
           image: 'event-gayeholud',
-          name: 'গায়ে হলুদ',
-          day: 'মঙ্গলবার, ১১ই মাঘ ১৪৩৩',
-          time: 'সকাল ৯টা',
+          name: 'গাত্রহরিদ্রা',
+          day: 'শুক্রবার, ১৪ই মাঘ ১৪৩৩',
+          time: 'সকাল ১০টা ৩০ মিনিট',
         },
         {
           id: 'biye',
           image: 'event-biye',
-          name: 'বিয়ে',
-          day: 'মঙ্গলবার, ১১ই মাঘ ১৪৩৩',
-          time: 'রাত ৮টা',
+          name: 'শুভ বিবাহ',
+          day: 'শুক্রবার, ১৪ই মাঘ ১৪৩৩',
+          time: 'লগ্ন: সন্ধ্যা ৬টা ২৪ মিঃ গতে ৮টা ৩৪ মিঃ মধ্যে',
         },
         {
           id: 'bouvat',
           image: 'event-bouvat',
-          name: 'বউভাত',
-          day: 'বৃহস্পতিবার, ১৩ই মাঘ ১৪৩৩',
-          time: 'সন্ধে ৭টা থেকে',
+          name: 'বধূবরণ ও প্রীতিভোজ',
+          day: 'শনিবার, ১৫ই মাঘ ১৪৩৩',
+          time: 'সন্ধ্যায়',
         },
       ],
     },
@@ -266,45 +293,51 @@ export const invite = {
       salutation: 'মহাশয় / মহাশয়া,',
       guestSalutation: 'প্রিয় {name},',
       paragraphs: [
-        'প্রজাপতির আশীর্বাদে আমাদের পুত্র কল্যাণীয় আদিত্য পাল (রনি)-র শুভ পরিণয় সম্পন্ন হতে চলেছে মোরান রোড বাই লেন, চন্দননগর নিবাসী শ্রী বিশ্বজিৎ মজুমদার ও শ্রীমতী মিতা মজুমদারের কন্যা কল্যাণীয়া বিমূর্ত্তা মজুমদার (গুরিয়া)-র সঙ্গে।',
-        'এই শুভ লগ্নে আগামী ১৩ই মাঘ ১৪৩৩, বৃহস্পতিবার (ইং ২৮শে জানুয়ারি ২০২৭), সন্ধে ৭টা থেকে “আলো ট্যুরিজম” — কে.এম.ডি.এ. পার্ক, চন্দননগর প্রাঙ্গণে নবদম্পতির শুভ বউভাত ও প্রীতিভোজের আয়োজন করা হয়েছে।',
-        'উক্ত প্রীতিভোজে আপনি সপরিবারে উপস্থিত থেকে নবদম্পতিকে আশীর্বাদ করলে আমরা বিশেষভাবে আনন্দিত ও বাধিত হব।',
+        'প্রজাপতির আশীর্বাদে আমাদের পুত্র কল্যাণীয় স্যমন্তকের শুভ বিবাহ স্থির হয়েছে চিত্রা, রামতারক হাট, কোলাঘাট নিবাসী শ্রী দিলীপ কুমার সামন্ত ও শ্রীমতী সুলতা সামন্তের কন্যা কল্যাণীয়া রিম্পার সঙ্গে।',
+        'আগামী ১৪ই মাঘ ১৪৩৩, শুক্রবার (ইং ২৯শে জানুয়ারি ২০২৭) কন্যার বাসভবনে শুভ বিবাহ। পরদিন ১৫ই মাঘ, শনিবার (ইং ৩০শে জানুয়ারি ২০২৭) সন্ধ্যায় ‘রিগ্যাল গেষ্ট হাউস’, মেছেদা, পূর্ব মেদিনীপুরে বধূবরণ ও প্রীতিভোজের আয়োজন করা হয়েছে।',
+        'এই শুভ অনুষ্ঠানে আপনি সপরিবারে উপস্থিত থেকে নবদম্পতিকে আশীর্বাদ করলে আমরা বিশেষভাবে আনন্দিত ও বাধিত হব।',
         'পত্র দ্বারা নিমন্ত্রণের ত্রুটি মার্জনীয়।',
       ],
       closing: 'বিনীত',
-      signers: ['শ্রী তপন কুমার পাল', 'শ্রীমতী অনিতা পাল ও পাল পরিবার'],
-      requestLabel: 'বিশেষ অনুরোধে',
-      requestFrom: 'ঠাকুমা শ্রীমতী স্বর্ণলতা পাল',
+      signers: ['শ্রী শ্যামাপ্রসাদ ভূঞ্যা', 'শ্রীমতী শঙ্করী ভূঞ্যা'],
     },
     schedule: {
       title: 'দিনক্ষণ',
       events: [
         {
-          title: 'প্রীতিভোজ (বউভাত)',
-          date: 'বৃহস্পতিবার, ১৩ই মাঘ ১৪৩৩ (২৮শে জানুয়ারি ২০২৭)',
-          time: 'সন্ধে ৭টা থেকে',
+          title: 'শুভ বিবাহ ও প্রীতিভোজ',
+          date: 'শুক্রবার, ১৪ই মাঘ ১৪৩৩ (২৯শে জানুয়ারি ২০২৭)',
+          time: 'লগ্ন: সন্ধ্যা ৬টা ২৪ মিঃ গতে ৮টা ৩৪ মিঃ মধ্যে',
+          venueLabel: 'কন্যার বাসভবন',
+          venue: 'চিত্রা, রামতারক হাট, পূর্ব মেদিনীপুর',
+          phone: { label: 'যোগাযোগ', text: '৯৪৭৫১১৪৬১১', tel: '+919475114611' },
+        },
+        {
+          title: 'বধূবরণ ও প্রীতিভোজ',
+          date: 'শনিবার, ১৫ই মাঘ ১৪৩৩ (৩০শে জানুয়ারি ২০২৭)',
+          time: 'সন্ধ্যায়',
           venueLabel: 'স্থান',
-          venue: '“আলো ট্যুরিজম” — কে.এম.ডি.এ. পার্ক, চন্দননগর',
+          venue: '‘রিগ্যাল গেষ্ট হাউস’, মেছেদা, পূর্ব মেদিনীপুর',
         },
       ],
-      mapButton: 'ম্যাপে অবস্থান দেখুন',
+      mapButton: 'রিগ্যাল গেষ্ট হাউসের ম্যাপ',
       countdownLabels: {
         days: 'দিন',
         hours: 'ঘণ্টা',
         minutes: 'মিনিট',
         seconds: 'সেকেন্ড',
       },
-      countdownToday: 'আজ শুভ বউভাত!',
-      countdownDone: 'শুভ বউভাত সম্পন্ন',
+      countdownToday: 'আজ শুভ বিবাহ!',
+      countdownDone: 'শুভ বিবাহ সম্পন্ন',
       calendarButton: 'ক্যালেন্ডারে রাখুন',
     },
     footer: {
       line: 'আসবেন কিন্তু।',
       shower: 'ফুল ছড়ান',
       share: 'নিমন্ত্রণ পাঠান',
-      shareText: 'আদিত্য ও বিমূর্ত্তার বউভাতের সাদর নিমন্ত্রণ',
+      shareText: 'স্যমন্তক ও রিম্পার শুভ বিবাহের সাদর নিমন্ত্রণ',
       copied: 'লিংক কপি হয়েছে',
-      names: 'আদিত্য ও বিমূর্ত্তা',
+      names: 'স্যমন্তক ও রিম্পা',
     },
     music: {
       play: 'সঙ্গীত বাজান',
@@ -313,35 +346,31 @@ export const invite = {
   } satisfies LocalizedInvite,
   en: {
     couple: {
-      groom: 'Aditya Pal',
-      groomShort: 'Aditya',
-      bride: 'Bimurta Majumder',
-      brideShort: 'Bimurta',
+      groom: 'Syamantak Bhunia',
+      groomShort: 'Syamantak',
+      bride: 'Rimpa Samanta',
+      brideShort: 'Rimpa',
     },
     opening: {
-      deityBlessing: 'With the Blessings of Maa Shantiswari',
-      deityAlt: 'Maa Shantiswari',
       blessing: '|| Sri Sri Prajapataye Namah ||',
       titleTop: 'Wedding',
-      titleBottom: 'Reception',
-      names: 'Aditya & Bimurta',
-      date: 'Thursday, 28 January 2027',
+      titleBottom: 'Invitation',
+      names: 'Syamantak & Rimpa',
+      date: 'Friday, 29 January 2027',
       hint: 'Scroll down',
       tapHint: 'Tap to open',
       guestLine: 'Dear {name}, you are warmly invited',
     },
     groom: {
       kicker: 'Groom',
-      title: 'Our Groom Aditya',
-      nick: '(Rony)',
+      title: 'Our Groom Syamantak',
       line: "Still hasn't quite mastered wearing the topor straight.",
       cue: 'Part the curtain',
       hatLabel: 'Straighten the topor',
     },
     bride: {
       kicker: 'Bride',
-      title: 'Our Bride Bimurta',
-      nick: '(Guria)',
+      title: 'Our Bride Rimpa',
       line: 'Shy behind the window, glowing with grace.',
       lineDoor: 'Shy behind the door, yet unable to hide her smile.',
       knockPrompt: 'Knock on the door',
@@ -366,6 +395,22 @@ export const invite = {
         },
       ],
     },
+    frames: {
+      title: 'Our Story',
+      line: 'From arranged to love',
+      items: [
+        { image: 'golpo-01-pakadekha', title: 'The First Meeting', line: 'Two families, one shy hello.' },
+        { image: 'golpo-02-kothopokothon', title: 'Deepening the Bond', line: 'Counting the hours to the next call.' },
+        { image: 'golpo-03-cinema', title: 'Movie Dates', line: 'The film was good. The company was better.' },
+        { image: 'golpo-04-ashirbad', title: 'Our Engagement', line: 'The day we exchanged rings.' },
+        { image: 'golpo-05-pujo', title: 'Pandal Hopping', line: 'Which pandal next? Wherever the road goes.' },
+        { image: 'golpo-06-registry', title: 'Court Marriage', line: 'Signed, and now it is official.' },
+        { image: 'golpo-07-kenakata', title: 'Wedding Shopping', line: 'Choosing the bou bhat saree together.' },
+        { image: 'golpo-08-tajpur', title: 'Pre-Wedding at Tajpur', line: 'A small escape before the big day.' },
+        { image: 'golpo-09-opekkha', title: 'The Waiting Begins', line: 'Counting the months to our life together.' },
+        { image: 'golpo-10-dingona', title: 'Counting the Days', line: '29 January is almost here.' },
+      ],
+    },
     families: {
       title: 'Two Families',
       line: 'With whose blessings this celebration shines',
@@ -375,17 +420,24 @@ export const invite = {
       },
       ghatLabel: 'Mangal Ghat',
       groom: [
-        { label: 'Groom', value: 'Aditya Pal', nick: 'Rony' },
-        { label: 'Father', value: 'Sri Tapan Kumar Pal' },
-        { label: 'Mother', value: 'Smt. Anita Pal' },
-        { label: 'Sister', value: 'Arpita Pal', nick: 'Sumbul' },
-        { label: 'Residence', value: 'Sauli Battala, Chandannagar, Hooghly 712136' },
+        { label: 'Groom', value: 'Syamantak' },
+        { label: 'Father', value: 'Sri Shyamaprasad Bhunia' },
+        { label: 'Mother', value: 'Smt. Shankari Bhunia' },
+        { label: 'Eldest brother', value: 'Sri Sabyasachi Bhunia' },
+        { label: 'Sister-in-law', value: 'Smt. Anushree Nayek Bhunia' },
+        { label: 'Elder brother', value: 'Sri Sangsaptak Bhunia' },
+        { label: 'Sister-in-law', value: 'Smt. Silika Mondal Bhunia' },
+        { label: 'Sisters', value: 'Suchismita, Nibedita' },
+        { label: 'Nieces', value: 'Asmita, Asrija' },
+        { label: 'Residence', value: 'Akandi, Burari Hat, Kolaghat, Purba Medinipur' },
       ],
       bride: [
-        { label: 'Bride', value: 'Bimurta Majumder', nick: 'Guria' },
-        { label: 'Father', value: 'Sri Biswajit Majumder' },
-        { label: 'Mother', value: 'Smt. Mita Majumder' },
-        { label: 'Residence', value: 'Moran Road Bye Lane, Chandannagar, Hooghly 712137' },
+        { label: 'Bride', value: 'Rimpa' },
+        { label: 'Father', value: 'Sri Dilip Kumar Samanta' },
+        { label: 'Mother', value: 'Smt. Sulata Samanta' },
+        { label: 'Brother', value: 'Sri Sudip Samanta' },
+        { label: 'Grandmother', value: 'Smt. Bishnupriya Samanta' },
+        { label: 'Residence', value: 'Chitra, Ramtarak Hat, Kolaghat, Purba Medinipur' },
       ],
     },
     events: {
@@ -396,36 +448,29 @@ export const invite = {
           id: 'aiburobhat',
           image: 'event-aiburobhat',
           name: 'Aiburobhat',
-          day: 'Monday, 25 January 2027',
-          time: '1:00 PM',
-        },
-        {
-          id: 'mehendi',
-          image: 'event-mehendi',
-          name: 'Mehendi',
-          day: 'Monday, 25 January 2027',
-          time: '6:00 PM',
+          day: 'Thursday, 28 January 2027',
+          time: '13th Magh 1433',
         },
         {
           id: 'gayeholud',
           image: 'event-gayeholud',
           name: 'Gaye Holud',
-          day: 'Tuesday, 26 January 2027',
-          time: '9:00 AM',
+          day: 'Friday, 29 January 2027',
+          time: '10:30 AM',
         },
         {
           id: 'biye',
           image: 'event-biye',
           name: 'Wedding',
-          day: 'Tuesday, 26 January 2027',
-          time: '8:00 PM',
+          day: 'Friday, 29 January 2027',
+          time: 'Lagna: 6:24 PM to 8:34 PM',
         },
         {
           id: 'bouvat',
           image: 'event-bouvat',
           name: 'Wedding Reception',
-          day: 'Thursday, 28 January 2027',
-          time: '7:00 PM onwards',
+          day: 'Saturday, 30 January 2027',
+          time: 'In the evening',
         },
       ],
     },
@@ -435,45 +480,51 @@ export const invite = {
       salutation: 'Dear Guest,',
       guestSalutation: 'Dear {name},',
       paragraphs: [
-        'With the blessings of the Almighty, we joyfully invite you to celebrate the Wedding Reception of our son Aditya Pal (Rony) and Bimurta Majumder (Guria), daughter of Sri Biswajit Majumder and Smt. Mita Majumder of Moran Road Bye Lane, Chandannagar.',
-        'Please join us on Thursday, 28th January 2027 (13th Magh 1433), from 7:00 PM onwards at “Alo Tourism” - KMDA Park, Chandannagar, to bless the newlyweds and share an evening of warmth and celebration.',
+        'With the blessings of the Almighty, we joyfully invite you to the wedding of our son Syamantak with Rimpa, daughter of Sri Dilip Kumar Samanta and Smt. Sulata Samanta of Chitra, Ramtarak Hat, Kolaghat.',
+        'The wedding is on Friday, 29th January 2027 (14th Magh 1433) at the bride’s residence. Please join us for the reception the next day, Saturday, 30th January 2027, in the evening at ‘Regal Guest House’, Mecheda, Purba Medinipur.',
         'Your gracious presence with family will make this occasion truly memorable for us.',
         'Kindly treat this invitation as our personal call.',
       ],
       closing: 'Warm regards,',
-      signers: ['Sri Tapan Kumar Pal', 'Smt. Anita Pal & Pal Family'],
-      requestLabel: 'With Loving Request From',
-      requestFrom: 'Grandmother Smt. Swarnalata Pal',
+      signers: ['Sri Shyamaprasad Bhunia', 'Smt. Shankari Bhunia'],
     },
     schedule: {
       title: 'Programme',
       events: [
         {
+          title: 'Wedding & Feast',
+          date: 'Friday, 29 January 2027 (14th Magh 1433)',
+          time: 'Lagna: 6:24 PM to 8:34 PM',
+          venueLabel: "Bride's residence",
+          venue: 'Chitra, Ramtarak Hat, Purba Medinipur',
+          phone: { label: 'Contact', text: '94751 14611', tel: '+919475114611' },
+        },
+        {
           title: 'Wedding Reception',
-          date: 'Thursday, 28 January 2027 (13th Magh 1433)',
-          time: '7:00 PM onwards',
+          date: 'Saturday, 30 January 2027 (15th Magh 1433)',
+          time: 'In the evening',
           venueLabel: 'Venue',
-          venue: '“Alo Tourism” - KMDA Park, Chandannagar',
+          venue: '‘Regal Guest House’, Mecheda, Purba Medinipur',
         },
       ],
-      mapButton: 'Open in Google Maps',
+      mapButton: 'Regal Guest House on Maps',
       countdownLabels: {
         days: 'Days',
         hours: 'Hours',
         minutes: 'Minutes',
         seconds: 'Seconds',
       },
-      countdownToday: 'Today is the Reception!',
-      countdownDone: 'Reception celebrations completed',
+      countdownToday: 'Today is the wedding!',
+      countdownDone: 'The wedding has been celebrated',
       calendarButton: 'Add to calendar',
     },
     footer: {
       line: 'See You There',
       shower: 'Shower Petals',
       share: 'Share Invite',
-      shareText: 'Wedding Reception Invitation — Aditya & Bimurta',
+      shareText: 'Wedding Invitation — Syamantak & Rimpa',
       copied: 'Link copied to clipboard',
-      names: 'Aditya & Bimurta',
+      names: 'Syamantak & Rimpa',
     },
     music: {
       play: 'Play music',

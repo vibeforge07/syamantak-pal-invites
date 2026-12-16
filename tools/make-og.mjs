@@ -47,24 +47,24 @@ const bgSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}
   <g transform="translate(840, 0)" text-anchor="middle">
     <text x="0" y="106" font-family="Nirmala UI, Segoe UI, sans-serif" font-size="20" fill="#E9C982" letter-spacing="1.5">॥ শ্রী শ্রী প্রজাপতয়ে নমঃ ॥</text>
 
-    <text x="0" y="176" font-family="Nirmala UI, Segoe UI, sans-serif" font-size="52" font-weight="700" fill="#F6DE9C">শুভ বউভাত</text>
+    <text x="0" y="176" font-family="Nirmala UI, Segoe UI, sans-serif" font-size="52" font-weight="700" fill="#F6DE9C">শুভ বিবাহ</text>
 
     <rect x="-150" y="202" width="300" height="1.5" fill="url(#goldLine)"/>
     <polygon points="0,196 7,203 0,210 -7,203" fill="#F6DE9C"/>
 
-    <text x="0" y="274" font-family="Georgia, Times New Roman, serif" font-size="56" font-style="italic" font-weight="700" fill="#FFF8E7">Aditya &amp; Bimurta</text>
+    <text x="0" y="274" font-family="Georgia, Times New Roman, serif" font-size="52" font-style="italic" font-weight="700" fill="#FFF8E7">Syamantak &amp; Rimpa</text>
 
-    <text x="0" y="324" font-family="Georgia, Times New Roman, serif" font-size="19" font-weight="600" letter-spacing="5" fill="#E9C982">WEDDING RECEPTION</text>
+    <text x="0" y="324" font-family="Georgia, Times New Roman, serif" font-size="19" font-weight="600" letter-spacing="5" fill="#E9C982">WEDDING INVITATION</text>
 
     <rect x="-110" y="348" width="220" height="1" fill="url(#goldLine)"/>
 
-    <text x="0" y="402" font-family="Georgia, Times New Roman, serif" font-size="26" font-weight="600" fill="#FFF1D6">Thursday, 28 January 2027</text>
-    <text x="0" y="438" font-family="Nirmala UI, Segoe UI, sans-serif" font-size="22" fill="#F2D58F">১৩ই মাঘ ১৪৩৩  •  7:00 PM onwards</text>
+    <text x="0" y="402" font-family="Georgia, Times New Roman, serif" font-size="26" font-weight="600" fill="#FFF1D6">Friday, 29 January 2027</text>
+    <text x="0" y="438" font-family="Nirmala UI, Segoe UI, sans-serif" font-size="22" fill="#F2D58F">১৪ই মাঘ ১৪৩৩</text>
 
-    <text x="0" y="496" font-family="Georgia, Times New Roman, serif" font-size="24" font-weight="600" fill="#FFF8E7">“Alo Tourism” - KMDA Park</text>
-    <text x="0" y="528" font-family="Georgia, Times New Roman, serif" font-size="21" fill="#E9C982">Chandannagar, Hooghly</text>
+    <text x="0" y="496" font-family="Georgia, Times New Roman, serif" font-size="24" font-weight="600" fill="#FFF8E7">Reception: Saturday, 30 January</text>
+    <text x="0" y="528" font-family="Georgia, Times New Roman, serif" font-size="21" fill="#E9C982">Regal Guest House, Mecheda</text>
 
-    <text x="0" y="576" font-family="Georgia, Times New Roman, serif" font-size="16" font-style="italic" fill="#D9B970">Sri Tapan Kumar Pal &amp; Smt. Anita Pal</text>
+    <text x="0" y="576" font-family="Georgia, Times New Roman, serif" font-size="16" font-style="italic" fill="#D9B970">Sri Shyamaprasad Bhunia &amp; Smt. Shankari Bhunia</text>
   </g>
 </svg>`;
 

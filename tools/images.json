@@ -539,5 +539,85 @@
       260
     ],
     "erode": 1
+  },
+  {
+    "name": "golpo-01-pakadekha",
+    "key": null,
+    "size": [
+      1440,
+      1080
+    ]
+  },
+  {
+    "name": "golpo-02-kothopokothon",
+    "key": null,
+    "size": [
+      1440,
+      1080
+    ]
+  },
+  {
+    "name": "golpo-03-cinema",
+    "key": null,
+    "size": [
+      1440,
+      1080
+    ]
+  },
+  {
+    "name": "golpo-04-ashirbad",
+    "key": null,
+    "size": [
+      1440,
+      1080
+    ]
+  },
+  {
+    "name": "golpo-05-pujo",
+    "key": null,
+    "size": [
+      1440,
+      1080
+    ]
+  },
+  {
+    "name": "golpo-06-registry",
+    "key": null,
+    "size": [
+      1440,
+      1080
+    ]
+  },
+  {
+    "name": "golpo-07-kenakata",
+    "key": null,
+    "size": [
+      1440,
+      1080
+    ]
+  },
+  {
+    "name": "golpo-08-tajpur",
+    "key": null,
+    "size": [
+      1440,
+      1080
+    ]
+  },
+  {
+    "name": "golpo-09-opekkha",
+    "key": null,
+    "size": [
+      1440,
+      1080
+    ]
+  },
+  {
+    "name": "golpo-10-dingona",
+    "key": null,
+    "size": [
+      1440,
+      1080
+    ]
   }
 ]

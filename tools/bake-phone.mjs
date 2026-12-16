@@ -53,6 +53,7 @@ const SIZE = {
 };
 for (const f of fs.readdirSync(IMG)) {
   if (/^event-[a-z]+-soft\.webp$/.test(f)) SIZE[f.replace('.webp', '')] = [880, 80];
+  if (/^golpo-\d+-[a-z]+\.webp$/.test(f)) SIZE[f.replace('.webp', '')] = [900, 80];
   if (/^petal-\d+\.webp$/.test(f)) SIZE[f.replace('.webp', '')] = [72, 82];
   if (/^phool-strand-\d+\.webp$/.test(f)) SIZE[f.replace('.webp', '')] = [110, 80];
 }

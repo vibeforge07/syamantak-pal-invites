@@ -6,7 +6,7 @@ import './AutoScroll.css';
 /** Screen heights per second. The whole card plays in about two minutes. */
 const SPEED = 0.2;
 /** Sections with words to read go slower. */
-const SLOW: Record<string, number> = { letter: 0.45, schedule: 0.55, families: 0.75 };
+const SLOW: Record<string, number> = { letter: 0.45, schedule: 0.55, families: 0.75, frames: 0.85 };
 /** The cover's own drop-in animation finishes first. */
 const START_DELAY = 3200;
 /** After the guest scrolls or taps by hand, carry on once they have been still this long. */

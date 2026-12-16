@@ -108,6 +108,16 @@
   color: var(--gold);
 }
 
+.sc-phone {
+  margin-top: 8px;
+  font-size: clamp(17px, 4.4vw, 20px);
+  color: var(--ink-soft);
+}
+
+.sc-phone a {
+  color: var(--sindoor);
+}
+
 .sc-count {
   display: flex;
   flex-direction: column;

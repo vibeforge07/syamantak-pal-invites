@@ -158,11 +158,11 @@
    both sides; each box is as wide as its own picture (width / height of
    family-groom.webp and family-bride.webp). */
 .fm-fam-groom .fm-stand {
-  width: calc(var(--figh) * 0.732);
+  width: calc(var(--figh) * 0.725);
 }
 
 .fm-fam-bride .fm-stand {
-  width: calc(var(--figh) * 0.689);
+  width: calc(var(--figh) * 0.739);
 }
 
 /* warm lamp-light behind each family */
@@ -597,5 +597,50 @@
   .fm-title {
     filter: none;
     text-shadow: 0 3px 0 rgba(70, 5, 10, 0.55);
+  }
+}
+
+/* long family lists: label and name on one line, and the list never pushes
+   the families down, however many rows it has */
+@media (min-width: 1024px) {
+  .fm-names {
+    height: calc(var(--figh) * 0.96);
+  }
+  .fm-row:not(.fm-row-main) {
+    flex-direction: row;
+    align-items: baseline;
+    gap: 8px;
+    margin-top: 4px;
+  }
+  .fm-names-groom .fm-row:not(.fm-row-main) {
+    justify-content: flex-end;
+  }
+  .fm-row:not(.fm-row-main) dt {
+    letter-spacing: 0;
+  }
+  .fm-row:not(.fm-row-main) dt::after {
+    content: ' :';
+  }
+  .fm-row:not(.fm-row-main) dd {
+    font-size: clamp(16px, 1.3vw, 20px);
+  }
+}
+
+/* the address wraps, so its label goes above it, clear of the tray */
+@media (min-width: 1024px) {
+  .fm-names .fm-row:last-child {
+    flex-direction: column;
+    gap: 0;
+  }
+  .fm-names-groom .fm-row:last-child {
+    align-items: flex-end;
+  }
+  .fm-names-bride .fm-row:last-child {
+    align-items: flex-start;
+  }
+}
+@media (min-width: 1024px) and (max-height: 820px) {
+  .fm-prop {
+    width: min(9vw, 15svh);
   }
 }

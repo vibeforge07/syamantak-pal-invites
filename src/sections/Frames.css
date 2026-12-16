@@ -1,0 +1,265 @@
+/* ---------- আমাদের গল্প: a maroon wall hung with gilt frames ---------- */
+.fr .pin-stage {
+  /* one frame, wide enough to read on a phone and never taller than the wall */
+  --fw: min(82vw, 47svh, 400px);
+  --gap: 34px;
+  --gold: #e9c46a;
+  background: radial-gradient(ellipse 80% 60% at 50% 48%, #8a1620, #5e0c14 62%, #3f070c 100%);
+  color: #fff1d6;
+}
+
+.fr-wall {
+  position: absolute;
+  inset: 0 -400% 0 0;
+  background: url('/img/alpona-light.webp') 0 50% / 300px 300px repeat-x, url('/img/alpona-light.webp') 150px 8% / 300px 300px repeat-x,
+    url('/img/alpona-light.webp') 150px 92% / 300px 300px repeat-x;
+  opacity: 0.07;
+}
+
+/* gold moulding along the foot of the wall */
+.fr-rail {
+  position: absolute;
+  inset: auto 0 0;
+  height: calc(var(--lift) + 5svh);
+  border-top: 3px solid #b88a2c;
+  background: linear-gradient(180deg, #4e0a0e, #2c0407);
+}
+
+.fr-lights {
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 9svh;
+}
+
+.fr-strands {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.fr-strand {
+  position: absolute;
+  top: -2svh;
+  width: auto;
+}
+
+.fr-strand-l {
+  left: calc(var(--k) * 24px - 8px);
+}
+
+.fr-strand-r {
+  right: calc(var(--k) * 24px - 8px);
+}
+
+.fr-s1 { --k: 0; height: 23svh; }
+.fr-s2 { --k: 1; height: 17svh; }
+.fr-s3 { --k: 2; height: 12svh; }
+
+.fr-world {
+  position: absolute;
+  inset: 0 0 var(--lift);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 5svh 0 6svh;
+  touch-action: pan-y;
+}
+
+.fr-head {
+  text-align: center;
+}
+
+.fr-head .ink-title {
+  font-size: clamp(42px, 11.5vw, 84px);
+}
+
+.fr-title {
+  color: #ffd98a;
+  text-shadow: 0 3px 0 rgba(40, 2, 6, 0.55);
+}
+
+.fr-flourish {
+  color: var(--gold);
+}
+
+.fr-sub {
+  font-size: clamp(16px, 4.2vw, 21px);
+  color: #fbe3b8;
+}
+
+/* ---------- the frames ---------- */
+.fr-track {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--gap);
+  width: max-content;
+  margin: 0;
+  /* the first frame starts in the middle of the screen */
+  padding: clamp(34px, 6svh, 58px) 0 0 calc((100vw - var(--fw)) / 2);
+  list-style: none;
+}
+
+.fr-item {
+  position: relative;
+  flex: none;
+  width: var(--fw);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* picture lamp over the frame */
+.fr-light {
+  position: absolute;
+  inset: -24px 0 auto;
+  height: 74%;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.fr-light i {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 38%;
+  height: 9px;
+  translate: -50% 0;
+  border-radius: 6px;
+  background: linear-gradient(180deg, #f6e3a8, #b4873c 55%, #6e4d19);
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.6);
+}
+
+.fr-light::after {
+  content: '';
+  position: absolute;
+  inset: 8px 4% 0;
+  background: linear-gradient(180deg, rgba(255, 214, 150, 0.3), rgba(255, 214, 150, 0.05) 60%, transparent);
+  clip-path: polygon(30% 0, 70% 0, 100% 100%, 0 100%);
+}
+
+.fr-frame {
+  width: 100%;
+  margin: 0;
+  padding: clamp(11px, 1.2vw, 17px);
+  background: linear-gradient(135deg, #6b4a17, #e9cd88 16%, #a77c33 32%, #fff0c2 48%, #9c7430 64%, #e2c27a 80%, #5e4013);
+  box-shadow:
+    0 22px 40px rgba(20, 0, 3, 0.55),
+    0 0 0 1px #3d2a0c,
+    inset 0 0 0 1px rgba(255, 240, 200, 0.75),
+    inset 0 0 0 6px rgba(80, 55, 15, 0.3);
+}
+
+.fr-mat {
+  padding: clamp(8px, 1vw, 14px);
+  background: #f6ead0;
+  box-shadow:
+    inset 0 0 0 1px rgba(110, 80, 30, 0.45),
+    inset 0 4px 10px rgba(0, 0, 0, 0.28);
+}
+
+.fr-photo {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: #fbeFd2;
+}
+
+.fr-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* until the picture exists: a gold alpona with the frame's number */
+.fr-empty {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: url('/img/alpona-gold.webp') center / auto 84% no-repeat;
+}
+
+.fr-empty b {
+  font-family: var(--font-title);
+  font-weight: 400;
+  font-size: 34px;
+  color: var(--sindoor);
+}
+
+/* ---------- brass plaque ---------- */
+.fr-plaque {
+  width: 88%;
+  margin-top: clamp(12px, 2svh, 20px);
+  padding: 8px 14px 10px;
+  border-radius: 4px;
+  text-align: center;
+  color: #3a1f08;
+  background: linear-gradient(180deg, #f3dda0, #d5ab58 70%, #b4873c);
+  box-shadow:
+    0 8px 16px rgba(20, 0, 3, 0.45),
+    inset 0 1px 0 rgba(255, 245, 210, 0.75);
+}
+
+.fr-plaque h3 {
+  font-family: var(--font-title);
+  font-weight: 400;
+  font-size: clamp(23px, 6vw, 29px);
+  line-height: 1.25;
+  color: #7a0d15;
+}
+
+.fr-plaque p {
+  font-size: clamp(15px, 4vw, 18px);
+  line-height: 1.4;
+  text-wrap: balance;
+}
+
+.fr-count {
+  margin-top: 2svh;
+  text-align: center;
+  font-size: 16px;
+  color: #fbe3b8;
+}
+
+.fr-count span {
+  font-family: var(--font-title);
+  font-size: 25px;
+  color: #ffd98a;
+}
+
+@media (max-height: 700px) and (max-width: 1023px) {
+  .fr-sub {
+    display: none;
+  }
+  .fr-head .ink-title {
+    font-size: 38px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .fr .pin-stage {
+    --fw: min(36vw, 54svh, 600px);
+    --gap: clamp(70px, 7vw, 120px);
+  }
+  .fr-head .ink-title {
+    font-size: clamp(50px, 8svh, 84px);
+  }
+  .fr-strand-l {
+    left: calc(var(--k) * 40px);
+  }
+  .fr-strand-r {
+    right: calc(var(--k) * 40px);
+  }
+  .fr-s1 { height: 40svh; }
+  .fr-s2 { height: 30svh; }
+  .fr-s3 { height: 20svh; }
+}
+
+[data-near] .fr-track,
+[data-near] .fr-wall {
+  will-change: transform;
+}
