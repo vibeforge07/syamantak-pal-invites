@@ -126,7 +126,7 @@
 @media (max-width: 1023px) {
   /* centre the space between the two faces on a tall phone */
   .ft-img {
-    object-position: 80% 30%;
+    object-position: 52% 30%;
   }
   .ft-btn {
     backdrop-filter: none;
